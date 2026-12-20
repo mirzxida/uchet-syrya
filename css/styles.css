@@ -1,7 +1,7 @@
 :root {
-  --bg: #f6f1ea; --surface: #ffffff; --surface2: #efe8de; --text: #231f1a; --muted: #6f665c; --line: #e2d9cc;
-  --accent: #c8661d; --accent-text: #ffffff;
-  --red: #d23b2f; --red-bg: #fbe4e1; --yellow: #b57a00; --yellow-bg: #fcf0cf; --green: #2f8a4b; --green-bg: #dff2e5; --gray: #8a8178; --gray-bg: #ebe6df;
+  --bg: #eef3f6; --surface: #ffffff; --surface2: #e3eaef; --text: #17242d; --muted: #5d6f7b; --line: #d5dfe6;
+  --accent: #0f7b8a; --accent-text: #ffffff;
+  --red: #d23b2f; --red-bg: #fde6e8; --yellow: #a86b00; --yellow-bg: #fdf0cf; --green: #23864a; --green-bg: #dcf2e4; --gray: #7a8a95; --gray-bg: #e3eaef;
   --tab-h: 56px;
   --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
@@ -9,9 +9,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1c1815; --surface: #2a2521; --surface2: #36302b; --text: #f3ece3; --muted: #aaa093; --line: #413a34;
-    --accent: #e8893f; --accent-text: #1c1815;
-    --red: #ff6b5e; --red-bg: #4a2420; --yellow: #f0b93a; --yellow-bg: #463817; --green: #5cc57a; --green-bg: #1f3a28; --gray: #a39a8f; --gray-bg: #38322d;
+    --bg: #0f1a21; --surface: #18262f; --surface2: #223440; --text: #e8f1f5; --muted: #8fa5b3; --line: #2b3f4c;
+    --accent: #3cc0cf; --accent-text: #06242a;
+    --red: #ff6b5e; --red-bg: #44202a; --yellow: #f0b93a; --yellow-bg: #40361a; --green: #5cc57a; --green-bg: #1b3a2c; --gray: #8fa5b3; --gray-bg: #223440;
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -139,3 +139,9 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
 #toast { position: fixed; left: 50%; bottom: calc(var(--tab-h) + var(--sab) + 16px); transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 99px; z-index: 200; opacity: 0; pointer-events: none; transition: .2s; max-width: 90%; text-align: center; font-size: 15px; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 .update-banner { position: fixed; left: 12px; right: 12px; top: calc(var(--sat) + 8px); z-index: 150; background: var(--text); color: var(--bg); border-radius: 14px; padding: 8px 8px 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.page-sub { color: var(--muted); font-size: 15px; margin: -4px 0 4px; }
+.hint-card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+.hint-card strong { display: block; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; font-size: 16px; }
+.check input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }

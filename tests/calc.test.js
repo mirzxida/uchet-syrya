@@ -229,7 +229,7 @@ test('список покупок: яйца округляются до штук
   assert.equal(it.need, 20); // 21 − 1
 });
 
-test('редактирование записи замеса пересчитывает расход по ТЕКУЩЕМУ рецепту', () => {
+test('редактирование записи замеса: история не меняется, recalc=true — по текущему рецепту', () => {
   const { s, flour, bun } = world();
   buy(s, flour, 100000);
   const b = addBatch(s, bun, TODAY, 1);
@@ -238,8 +238,11 @@ test('редактирование записи замеса пересчиты�
   bun.recipe[0].qtyPerBatch = 4000;
   // старая запись не пересчитывается сама
   assert.equal(c.stockOf(s, flour.id), 95000);
-  // редактируем запись: 2 замеса по новому рецепту
+  // правка количества: расход масштабируется по СТАРОМУ расходу записи (5000 × 2)
   s.batches[0] = c.rebuildBatch(b, { count: 2 }, bun);
+  assert.equal(c.stockOf(s, flour.id), 100000 - 10000);
+  // явный пересчёт по текущему рецепту: 4000 × 2
+  s.batches[0] = c.rebuildBatch(s.batches[0], {}, bun, true);
   assert.equal(c.stockOf(s, flour.id), 100000 - 8000);
 });
 

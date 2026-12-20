@@ -7,6 +7,7 @@ import { renderPurchases } from './ui/purchases.js';
 import { renderMore } from './ui/more.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const SUBS = { home: 'Что докупить и на сколько хватит сырья', products: 'Что печёте и сколько сырья идёт на один замес', batches: 'Отмечайте замесы — сырьё спишется само', purchases: 'Записывайте, что купили — так остатки будут верными', more: 'Резервная копия и настройки' };
 const TABS = [
   { id: 'home', title: 'Главная', icon: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', render: renderDashboard },
   { id: 'products', title: 'Изделия', icon: 'M4 10a8 6 0 0 1 16 0v1H4zM5 13h14l-1.5 7h-11z', render: renderProducts },
@@ -41,6 +42,7 @@ function render() {
   clear(main);
   const tab = TABS.find((t) => t.id === current);
   main.appendChild(h('h1', { class: 'page-title', text: tab.title === 'Главная' ? 'Главная' : tab.title }));
+  main.appendChild(h('p', { class: 'page-sub', text: SUBS[tab.id] }));
   try { tab.render(main, go); } catch (e) { console.error(e); main.appendChild(h('div', { class: 'form-error', text: 'Ошибка отображения: ' + e.message })); }
   main.scrollTop = keep;
   for (const b of tabbar.children) {

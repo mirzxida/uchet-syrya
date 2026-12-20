@@ -1,6 +1,6 @@
 // Service Worker: cache-first, версионированный кэш.
 // При выпуске новой версии поменяйте CACHE_VERSION (и APP_VERSION в js/version.js).
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.1.0';
 const CACHE = 'uchet-syrya-' + CACHE_VERSION;
 
 const FILES = [

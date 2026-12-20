@@ -162,11 +162,21 @@ export function buildBatch({ id, date, product, count, note }) {
     consumption: computeConsumption(product.recipe, count),
   };
 }
-/** Редактирование записи: расход пересчитывается по текущему рецепту. */
-export function rebuildBatch(batch, changes, product) {
+/**
+ * Редактирование записи. История не меняется:
+ * - то же изделие → расход из снимка масштабируется по числу замесов (рецепт прошлого сохраняется);
+ * - другое изделие или recalc=true → расход считается по ТЕКУЩЕМУ рецепту.
+ */
+export function rebuildBatch(batch, changes, product, recalc = false) {
   const next = { ...batch, ...changes };
+  const sameProduct = product.id === batch.productId;
   next.productId = product.id;
-  next.consumption = computeConsumption(product.recipe, next.count);
+  if (sameProduct && !recalc && batch.count > 0 && Array.isArray(batch.consumption)) {
+    const k = next.count / batch.count;
+    next.consumption = batch.consumption.map((c) => ({ ingredientId: c.ingredientId, qty: round6(c.qty * k) }));
+  } else {
+    next.consumption = computeConsumption(product.recipe, next.count);
+  }
   return next;
 }
 

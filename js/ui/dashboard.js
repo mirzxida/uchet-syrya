@@ -5,7 +5,7 @@ import { openIngredientCard } from './ingredients.js';
 import { exportBackup } from './more.js';
 import { loadDemo } from './demo.js';
 
-const STATUS_TEXT = { red: 'Срочно', yellow: 'Скоро', green: 'Хватает', gray: 'Нет данных' };
+const STATUS_TEXT = { red: 'Купить срочно', yellow: 'Скоро кончится', green: 'Хватает', gray: 'Нет данных' };
 
 export function renderDashboard(root, go) {
   const today = C.todayISO();
@@ -18,10 +18,13 @@ export function renderDashboard(root, go) {
   const red = analysis.filter((a) => a.status === 'red');
   const yellow = analysis.filter((a) => a.status === 'yellow');
 
+  const todo = red.length ? `Срочно купить: ${red.slice(0, 3).map((a) => a.ingredient.name).join(', ')}${red.length > 3 ? ' и др.' : ''}`
+    : yellow.length ? `Скоро закончится: ${yellow.slice(0, 3).map((a) => a.ingredient.name).join(', ')}` : 'Сырья хватает, покупать ничего не нужно';
+  root.appendChild(h('div', { class: 'hint-card' }, h('strong', { text: 'Что сделать сейчас' }), todo));
   // Сводка
   const sum = h('div', { class: 'summary' },
-    h('div', { class: 'sum-item red' }, h('div', { class: 'sum-num', text: String(red.length) }), h('div', { class: 'sum-label', text: 'срочно докупить' })),
-    h('div', { class: 'sum-item yellow' }, h('div', { class: 'sum-num', text: String(yellow.length) }), h('div', { class: 'sum-label', text: 'заканчивается' })),
+    h('div', { class: 'sum-item red' }, h('div', { class: 'sum-num', text: String(red.length) }), h('div', { class: 'sum-label', text: 'купить срочно' })),
+    h('div', { class: 'sum-item yellow' }, h('div', { class: 'sum-num', text: String(yellow.length) }), h('div', { class: 'sum-label', text: 'скоро кончится' })),
     h('div', { class: 'sum-item green' }, h('div', { class: 'sum-num', text: String(analysis.filter((a) => a.status === 'green').length) }), h('div', { class: 'sum-label', text: 'в порядке' })));
   root.appendChild(sum);
 

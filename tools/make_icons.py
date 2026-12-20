@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw
 import os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'icons')
-BG = (200, 102, 29)
+BG = (15, 123, 138)
 
 def draw(size, safe=1.0, rounded=True):
     S = size * 4

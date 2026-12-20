@@ -82,6 +82,7 @@ function openBatchForm(batch) {
     const count = numInput({ value: batch ? batch.count : 1, label: 'Количество замесов' });
     const note = h('input', { type: 'text', maxlength: '100', value: batch ? batch.note || '' : '', placeholder: 'Заметка (необязательно)', autocomplete: 'off' });
     const err = errorBox();
+    const recalc = h('input', { type: 'checkbox' });
     const preview = h('div', { class: 'consumption' });
     const val = () => C.parseNumber(count.value);
     const drawPreview = () => {
@@ -121,11 +122,13 @@ function openBatchForm(batch) {
         if (e) return showError(err, e);
         const rounded = Math.round(v * 100) / 100;
         const obj = isNew ? C.buildBatch({ id: uid(), date: date.value, product: p, count: rounded, note: C.normName(note.value) })
-          : C.rebuildBatch(batch, { date: date.value, count: rounded, note: C.normName(note.value) }, p);
+          : C.rebuildBatch(batch, { date: date.value, count: rounded, note: C.normName(note.value) }, p, recalc.checked);
         await save('batches', obj);
         api.close(); toast(isNew ? 'Записано' : 'Сохранено, остатки пересчитаны');
       } }));
-    if (!isNew) body.appendChild(h('div', { class: 'note', text: 'При сохранении расход пересчитывается по ТЕКУЩЕМУ рецепту изделия.' }));
+    if (!isNew) body.append(
+      h('label', { class: 'check' }, recalc, h('span', { text: 'Пересчитать по текущему рецепту' })),
+      h('div', { class: 'note', text: 'По умолчанию расход остаётся таким, каким был в тот день (меняется только пропорционально числу замесов). Галочка — если рецепт изменился и запись нужно пересчитать по новому.' }));
     drawPreview();
   });
 }

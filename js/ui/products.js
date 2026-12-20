@@ -1,12 +1,18 @@
-import { h, openSheet, confirmDialog, toast, field, numInput, qtyField, errorBox, showError, emptyState, section, pickSelect } from './dom.js';
+import { h, fab, openSheet, confirmDialog, toast, field, numInput, qtyField, errorBox, showError, emptyState, section, pickSelect } from './dom.js';
 import { state, save, remove, uid } from '../store.js';
 import * as C from '../calc.js';
 import { openIngredientsList, quickCreateIngredient } from './ingredients.js';
 
+function pencil() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  for (const [k, v] of [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'); svg.appendChild(p);
+  return svg;
+}
+
 export function renderProducts(root) {
-  root.appendChild(h('div', { class: 'btn-row' },
-    h('button', { class: 'btn btn-primary', type: 'button', text: '+ Новое изделие', onclick: () => openProductForm(null) }),
-    h('button', { class: 'btn', type: 'button', text: 'Сырьё', onclick: openIngredientsList })));
+  fab(root, [{ text: 'Сырьё', onclick: openIngredientsList }, { text: '+ Изделие', primary: true, onclick: () => openProductForm(null) }]);
 
   const active = state.products.filter((p) => !p.archived).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   const arch = state.products.filter((p) => p.archived).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -17,17 +23,17 @@ export function renderProducts(root) {
   } else if (!active.length) {
     root.appendChild(emptyState('Изделий пока нет', 'Нажмите «+ Новое изделие» и укажите, сколько сырья уходит на один замес.'));
   }
-  const list = h('div', { class: 'list' });
+  const grid = h('div', { class: 'cards' });
   for (const p of active) {
-    const names = (p.recipe || []).map((r) => byId.get(r.ingredientId)?.name).filter(Boolean).join(', ');
-    list.appendChild(h('button', { class: 'row', type: 'button', onclick: () => openProductForm(p) },
-      h('div', { class: 'row-main' },
-        h('div', { class: 'row-title', text: p.name }),
-        h('div', { class: 'row-sub', text: (p.outputPerBatch ? `${C.fmtNum(p.outputPerBatch, 0)} шт с замеса · ` : '') + `${(p.recipe || []).length} ингр.` }),
-        names ? h('div', { class: 'row-sub clip', text: names }) : null),
-      h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' })));
+    const items = (p.recipe || []).map((r) => ({ ing: byId.get(r.ingredientId), qty: r.qtyPerBatch })).filter((x) => x.ing);
+    grid.appendChild(h('div', { class: 'pcard', role: 'button', tabindex: '0', onclick: () => openProductForm(p) },
+      h('div', { class: 'pcard-head' },
+        h('div', { class: 'pcard-title', text: p.name }),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Изменить ' + p.name, onclick: (e) => { e.stopPropagation(); openProductForm(p); } }, pencil())),
+      h('div', { class: 'pcard-sub', text: 'Ингр. на 1 замес:' + (p.outputPerBatch ? ` (≈${C.fmtNum(p.outputPerBatch, 0)} шт)` : '') }),
+      h('ul', { class: 'pcard-list' }, items.map((x) => h('li', null, h('span', { text: x.ing.name }), h('b', { text: C.formatQty(x.qty, x.ing.baseUnit) }))))));
   }
-  root.appendChild(list);
+  root.appendChild(grid);
   if (arch.length) {
     root.appendChild(h('h3', { class: 'sub-title', text: 'Архив изделий' }));
     const al = h('div', { class: 'list' });

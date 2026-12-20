@@ -1,4 +1,4 @@
-import { h, openSheet, confirmDialog, toast, field, numInput, qtyField, errorBox, showError, emptyState, section, pickSelect } from './dom.js';
+import { h, fab, openSheet, confirmDialog, toast, field, numInput, qtyField, errorBox, showError, emptyState, section, pickSelect } from './dom.js';
 import { state, save, write, remove, uid } from '../store.js';
 import * as C from '../calc.js';
 import { quickCreateIngredient } from './ingredients.js';
@@ -8,7 +8,7 @@ export function renderPurchases(root) {
   const ingById = new Map(state.ingredients.map((i) => [i.id, i]));
   const hasIng = state.ingredients.some((i) => !i.archived);
 
-  root.appendChild(h('button', { class: 'btn btn-primary btn-big btn-wide', type: 'button', text: '+ Записать закупку', onclick: () => openPurchaseForm(null) }));
+  fab(root, [{ text: '+ Записать закупку', primary: true, onclick: () => openPurchaseForm(null) }]);
   if (!hasIng) {
     root.appendChild(emptyState('Сначала добавьте сырьё', 'Можно прямо в форме закупки нажать «+ Новое сырьё».'));
   }

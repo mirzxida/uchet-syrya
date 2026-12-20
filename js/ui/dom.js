@@ -168,3 +168,8 @@ export function section(title, ...kids) {
 export function badge(text, kind = '') {
   return h('span', { class: 'badge ' + kind, text });
 }
+
+/** Плавающие кнопки внизу справа (над панелью вкладок). items: [{text, primary, onclick, disabled}] */
+export function fab(root, items) {
+  root.appendChild(h('div', { class: 'fab' }, items.map((it) => h('button', { type: 'button', class: 'btn fab-btn' + (it.primary ? ' btn-primary' : ''), text: it.text, disabled: it.disabled, onclick: it.onclick }))));
+}

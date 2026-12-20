@@ -159,6 +159,7 @@ export function buildBatch({ id, date, product, count, note }) {
   return {
     id, date, productId: product.id, count,
     note: note || '',
+    createdAt: Date.now(),
     consumption: computeConsumption(product.recipe, count),
   };
 }

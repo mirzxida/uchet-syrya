@@ -2,7 +2,6 @@ import { h, openSheet, toast, section, emptyState, field, numInput, confirmDialo
 import { state, setSetting, save, write, uid } from '../store.js';
 import * as C from '../calc.js';
 import { openIngredientCard } from './ingredients.js';
-import { exportBackup } from './more.js';
 import { loadDemo } from './demo.js';
 
 const STATUS_TEXT = { red: 'Купить срочно', yellow: 'Скоро кончится', green: 'Хватает', gray: 'Нет данных' };
@@ -27,18 +26,6 @@ export function renderDashboard(root, go) {
     h('div', { class: 'sum-item yellow' }, h('div', { class: 'sum-num', text: String(yellow.length) }), h('div', { class: 'sum-label', text: 'скоро кончится' })),
     h('div', { class: 'sum-item green' }, h('div', { class: 'sum-num', text: String(analysis.filter((a) => a.status === 'green').length) }), h('div', { class: 'sum-label', text: 'в порядке' })));
   root.appendChild(sum);
-
-  // Резервная копия
-  const age = C.backupAgeDays(s.lastBackupAt);
-  if (C.backupNeeded(s.lastBackupAt)) {
-    root.appendChild(h('div', { class: 'alert' },
-      h('div', { class: 'alert-text' },
-        h('strong', { text: 'Сделайте резервную копию' }),
-        h('div', { text: s.lastBackupAt ? `Последняя копия: ${C.fmtDate(C.toISODate(new Date(s.lastBackupAt)), true)} (${age} ${C.pluralDays(age)} назад)` : 'Резервной копии ещё не было. Если телефон потеряется, данные пропадут.' })),
-      h('button', { class: 'btn btn-primary', type: 'button', text: 'Сохранить', onclick: () => exportBackup() })));
-  } else {
-    root.appendChild(h('div', { class: 'ok-line', text: `Резервная копия: ${C.fmtDate(C.toISODate(new Date(s.lastBackupAt)), true)}` }));
-  }
 
   // Что докупить
   const buyBlock = section('Что докупить');

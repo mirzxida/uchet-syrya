@@ -18,7 +18,7 @@
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
 body { font: 17px/1.35 system-ui, -apple-system, "SF Pro Text", Roboto, sans-serif; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
 .main { position: fixed; inset: 0 0 calc(var(--tab-h) + var(--sab)) 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: calc(var(--sat) + 8px) calc(var(--sar) + 16px) 24px calc(var(--sal) + 16px); }
+  padding: calc(var(--sat) + 8px) calc(var(--sar) + 16px) 110px calc(var(--sal) + 16px); }
 .main > * + * { margin-top: 14px; }
 .page-title { font-size: 32px; font-weight: 700; margin: 4px 0 6px; letter-spacing: -.5px; }
 .hero { font-size: 34px; margin: 8px 0 0; }
@@ -145,3 +145,21 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0;
 .hint-card strong { display: block; }
 .check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; font-size: 16px; }
 .check input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+
+/* Плавающие кнопки справа внизу */
+.fab { position: fixed; right: calc(var(--sar) + 16px); bottom: calc(var(--tab-h) + var(--sab) + 14px); display: flex; gap: 10px; z-index: 15; margin: 0 !important; }
+.fab-btn { min-height: 56px; padding: 0 22px; border-radius: 28px; font-size: 17px; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.fab-btn:not(.btn-primary) { background: var(--surface); }
+#toast { bottom: calc(var(--tab-h) + var(--sab) + 86px); }
+/* Карточки изделий */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; min-width: 0; }
+.pcard:active { background: var(--surface2); }
+.pcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.pcard-title { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; padding-top: 6px; }
+.icon-btn { flex: none; width: 44px; height: 44px; margin: -6px -6px 0 0; border: 0; background: none; color: var(--accent); display: grid; place-items: center; }
+.icon-btn svg { width: 22px; height: 22px; }
+.pcard-sub { font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+.pcard-list { list-style: disc; margin: 0; padding-left: 18px; font-size: 14px; }
+.pcard-list li { padding: 2px 0; } .pcard-list li::marker { color: var(--accent); }
+.pcard-list li b { display: block; font-weight: 600; color: var(--muted); font-size: 13px; }

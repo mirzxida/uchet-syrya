@@ -1,4 +1,4 @@
-import { h, openSheet, confirmDialog, toast, field, numInput, errorBox, showError, emptyState, section, clear } from './dom.js';
+import { h, fab, openSheet, confirmDialog, toast, field, numInput, errorBox, showError, emptyState, section, clear } from './dom.js';
 import { state, save, remove, uid } from '../store.js';
 import * as C from '../calc.js';
 
@@ -10,7 +10,7 @@ export function renderBatches(root) {
   const ingById = new Map(state.ingredients.map((i) => [i.id, i]));
   const prodById = new Map(state.products.map((p) => [p.id, p]));
 
-  root.appendChild(h('button', { class: 'btn btn-primary btn-big btn-wide', type: 'button', text: '+ Записать замесы', disabled: !products.length, onclick: () => openBatchForm(null) }));
+  fab(root, [{ text: '+ Записать замесы', primary: true, disabled: !products.length, onclick: () => openBatchForm(null) }]);
 
   if (!products.length) {
     root.appendChild(emptyState('Сначала добавьте изделие', 'Во вкладке «Изделия» создайте изделие с рецептом — потом здесь можно будет записывать замесы.'));
@@ -33,7 +33,7 @@ export function renderBatches(root) {
   }
 
   // История по датам
-  const sorted = [...state.batches].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const sorted = [...state.batches].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.createdAt || 0) - (a.createdAt || 0)));
   if (!sorted.length) {
     if (products.length) root.appendChild(emptyState('Записей пока нет', 'Нажмите «+1 замес» или «Записать замесы».'));
     return;
